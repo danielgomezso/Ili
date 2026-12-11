@@ -63,3 +63,20 @@
 }
 #letterBody{background:repeating-linear-gradient(transparent 0 calc(1.8em - 1px),#e7dacb85 calc(1.8em - 1px) 1.8em)}
 #signature{text-align:right}
+.ticket,.forever{max-width:550px;margin:44px auto;padding:28px clamp(15px,4vw,38px);position:relative}
+.ticket{background:#fff8f2;border:3px double #c79bab;border-radius:13px;box-shadow:0 5px 14px #6a394b18}
+.ticketHeart{display:inline-block;font:26px Georgia;color:var(--berry)}
+.ticket h2,.forever h2{font-size:clamp(38px,6vw,54px);line-height:1.12}
+.ticket p,.forever p{margin:10px auto 18px}
+.scratchField{position:relative;display:grid;place-items:center;min-height:116px;background:#f8e9ee;border:1px solid #c9a7b8;border-radius:8px;overflow:hidden}
+#invitation{font:clamp(26px,4vw,36px)/1.14 var(--script);padding:16px;margin:0;color:#783c5f}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#revealDate{background:transparent;border:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#734b68;font:13px system-ui}
+.ticket.opened{padding-bottom:28px}
+.forever{background:linear-gradient(145deg,#e8dced,#f9edf1);border:1px solid #cfb7ce;border-radius:48% 48% 12px 12px / 19px 19px 12px 12px}
+.clockface{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.clockface div{padding:7px 0 10px;background:#fffaf8;border:1px solid #dbc8d7;border-radius:8px}
+.clockface b{display:block;font:clamp(24px,5vw,38px)/1.25 Georgia;font-variant-numeric:tabular-nums}
+.clockface .infinity{color:var(--berry)}
+.clockface small{font-size:11px}
+.forever .promise{font:29px/1.15 var(--script);margin:22px auto 0}

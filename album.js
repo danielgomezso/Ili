@@ -139,3 +139,75 @@ byId("letterBody").textContent = album.letter;
 byId("signature").textContent = album.sign;
 byId("close").onclick = () => {byId("letter").open = false; document.querySelector("summary").focus();};
 show(0);
+const foil = byId("foil");
+const ink = foil.getContext("2d", {willReadFrequently:true});
+function revealDate() {
+  foil.hidden = true;
+  byId("scratchHint").hidden = true;
+  byId("revealDate").hidden = true;
+  byId("invitation").removeAttribute("aria-hidden");
+  byId("invitation").tabIndex = -1;
+  byId("invitation").focus({preventScroll:true});
+  foil.closest(".ticket").classList.add("opened");
+}
+byId("revealDate").onclick = revealDate;
+if (ink) {
+  const wash = ink.createLinearGradient(0,0,640,240);
+  wash.addColorStop(0,"#9c7398");
+  wash.addColorStop(.48,"#dab6cc");
+  wash.addColorStop(1,"#a782a4");
+  ink.fillStyle = wash;
+  ink.fillRect(0,0,640,240);
+  ink.fillStyle = "#fff5ed";
+  ink.textAlign = "center";
+  for (let y = 25; y < 240; y += 48) {
+    for (let x = 24; x < 640; x += 58) {
+      ink.font = "18px Georgia";
+      ink.fillText("✧", x + (y % 96 === 25 ? 20 : 0), y);
+    }
+  }
+  ink.globalCompositeOperation = "destination-out";
+  ink.lineWidth = 68;
+  ink.lineCap = "round";
+  let previous;
+  let pointer;
+  function scratch(event) {
+    const rect = foil.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * foil.width / rect.width;
+    const y = (event.clientY - rect.top) * foil.height / rect.height;
+    ink.beginPath();
+    ink.moveTo(previous?.x ?? x-.1, previous?.y ?? y);
+    ink.lineTo(x,y);
+    ink.stroke();
+    previous = {x,y};
+    const pixels = ink.getImageData(0,0,foil.width,foil.height).data;
+    let cleared = 0;
+    for (let row=10; row<foil.height; row+=20) {
+      for (let col=10; col<foil.width; col+=20) {
+        if (pixels[(row*foil.width+col)*4+3] < 128) cleared++;
+      }
+    }
+    if (cleared > 384*.38) revealDate();
+  }
+  foil.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    pointer = event.pointerId;
+    previous = null;
+    foil.setPointerCapture(pointer);
+    scratch(event);
+  };
+  foil.onpointermove = event => {
+    if (!foil.hidden && pointer === event.pointerId) scratch(event);
+  };
+  foil.onlostpointercapture = () => {pointer = null;previous = null;};
+}
+function tickForever() {
+  const now = new Date();
+  const remaining = 86399 - now.getHours()*3600 - now.getMinutes()*60 - now.getSeconds();
+  const digits = value => String(value).padStart(2,"0");
+  byId("hours").textContent = digits(Math.floor(remaining/3600));
+  byId("minutes").textContent = digits(Math.floor(remaining/60)%60);
+  byId("seconds").textContent = digits(remaining%60);
+}
+tickForever();
+setInterval(tickForever,1000);
