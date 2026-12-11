@@ -98,9 +98,11 @@ function buildWall() {
       image.alt = i === 0 ? "Ili con su ramo" : i === album.photos - 1 ? "Los perritos de Navidad" : album.notes[(i-1) % album.notes.length];
       print.append(image);
       print.onclick = () => {
-        show(i);
-        setView(false);
-        byId("carouselView").focus();
+        const enlarged = byId("enlargedPhoto");
+        enlarged.src = image.src;
+        enlarged.alt = image.alt;
+        print.focus({preventScroll:true});
+        byId("wallPhoto").showModal();
       };
       grid.append(print);
     }
@@ -108,6 +110,9 @@ function buildWall() {
     byId("wall").append(section);
   });
 }
+byId("wallPhoto").onclick = event => {
+  if (event.target === byId("wallPhoto")) byId("wallPhoto").close();
+};
 function setView(wall) {
   if (wall && !byId("wall").children.length) buildWall();
   byId("wall").hidden = !wall;
@@ -141,10 +146,15 @@ byId("close").onclick = () => {byId("letter").open = false; document.querySelect
 show(0);
 const foil = byId("foil");
 const ink = foil.getContext("2d", {willReadFrequently:true});
-function revealDate() {
+let revealing = false;
+async function revealDate() {
+  if (revealing) return;
+  revealing = true;
+  const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200;
+  await foil.animate([{opacity:1},{opacity:0}], {duration, easing:"ease-in-out", fill:"forwards"}).finished;
   foil.hidden = true;
-  byId("scratchHint").hidden = true;
-  byId("revealDate").hidden = true;
+  byId("scratchHint").textContent = "Para ti, mi amor.";
+  byId("revealDate").style.visibility = "hidden";
   byId("invitation").removeAttribute("aria-hidden");
   byId("invitation").tabIndex = -1;
   byId("invitation").focus({preventScroll:true});
@@ -167,7 +177,7 @@ if (ink) {
     }
   }
   ink.globalCompositeOperation = "destination-out";
-  ink.lineWidth = 68;
+  ink.lineWidth = 44;
   ink.lineCap = "round";
   let previous;
   let pointer;
@@ -187,7 +197,7 @@ if (ink) {
         if (pixels[(row*foil.width+col)*4+3] < 128) cleared++;
       }
     }
-    if (cleared > 384*.38) revealDate();
+    if (cleared / 384 >= .85) revealDate();
   }
   foil.onpointerdown = event => {
     if (!event.isPrimary) return;
@@ -197,7 +207,7 @@ if (ink) {
     scratch(event);
   };
   foil.onpointermove = event => {
-    if (!foil.hidden && pointer === event.pointerId) scratch(event);
+    if (!revealing && pointer === event.pointerId) scratch(event);
   };
   foil.onlostpointercapture = () => {pointer = null;previous = null;};
 }

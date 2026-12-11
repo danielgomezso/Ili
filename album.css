@@ -80,3 +80,9 @@
 .clockface .infinity{color:var(--berry)}
 .clockface small{font-size:11px}
 .forever .promise{font:29px/1.15 var(--script);margin:22px auto 0}
+html:has(#wallPhoto[open]){overflow:hidden}
+#wallPhoto{position:fixed;inset:0;width:fit-content;max-width:94vw;max-height:94svh;margin:auto;padding:8px;border:1px solid #dcc5d4;border-radius:12px;background:#fffaf7;box-shadow:0 12px 50px #24142355}
+#wallPhoto::backdrop{background:#2c1c2cdb}
+#wallPhoto form{display:flex;justify-content:flex-end;margin:0 0 6px}
+#wallPhoto button{min-height:44px;padding:4px 16px;background:#f4e8f0;border:1px solid #d4baca;border-radius:24px;font:14px system-ui}
+#enlargedPhoto{display:block;width:auto;height:auto;max-width:100%;max-height:calc(90svh - 68px);object-fit:contain;margin:auto;border-radius:5px}
