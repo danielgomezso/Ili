@@ -2,23 +2,15 @@ const byId = id => document.getElementById(id);
 const tune = new Audio("assets/cajita.wav");
 tune.loop = true;
 tune.volume = 0.45;
-let musicEnabled = true;
 function updateMusic() {
-  byId("music").textContent = musicEnabled ? "♫ Música activada" : "♫ Música apagada";
-  byId("music").setAttribute("aria-pressed", String(musicEnabled));
+  byId("music").textContent = tune.paused ? "♫ Música apagada" : "♫ Música activada";
+  byId("music").setAttribute("aria-pressed", String(!tune.paused));
 }
-function startMusic() {
-  if (musicEnabled && tune.paused) tune.play().catch(() => {});
-}
-startMusic();
-document.addEventListener("click", event => {
-  if (!event.target.closest("#music")) startMusic();
-}, true);
+tune.addEventListener("play", updateMusic);
+tune.addEventListener("pause", updateMusic);
 byId("music").onclick = () => {
-  musicEnabled = !musicEnabled;
-  if (musicEnabled) startMusic();
+  if (tune.paused) tune.play().catch(updateMusic);
   else tune.pause();
-  updateMusic();
 };
 let beats = 0;
 function burst() {
