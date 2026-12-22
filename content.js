@@ -55,8 +55,8 @@ const album = {
     "Mirar atrás y ver todo lo que hemos logrado",
     "Te amo con toda mi vida♥"
   ],
-  "heading": "Para: Ili — Mi novia, mi amor, mi vida",
-  "letter": "Ili, mi novia, mi amor, mi vida:\n\nQuise reunir estos  recuerdos para recordarte lo muchísimo que te amo y lo feliz que me haces. A veces el día a día va tan rápido que olvidamos detenernos a mirar todo lo que hemos construido juntos.\n\nSé que hemos pasado por muchos momentos difíciles y pruebas que no han sido fáciles, pero quiero que hoy tengas algo muy claro: lo estamos haciendo bien. Cada paso, cada conversación y cada abrazo nos ha hecho más fuertes, y no cambiaría por nada del mundo estar caminando esta vida a tu lado.\n\nGracias por tu amor, por tu paciencia, por ser mi compañera y por iluminar mis días. Te amo demasiado, hoy y siempre.",
-  "sign": "Con todo mi amor, siempre tuyo ♥",
+  "heading": "Para Ili",
+  "letter": "Mor:\n\nQuise reunir estos  recuerdos para recordarte lo muchísimo que te amo y lo feliz que me haces. A veces el día a día va tan rápido que olvidamos detenernos a mirar todo lo que hemos construido juntos.\n\nSé que hemos pasado por muchos momentos difíciles y pruebas que no han sido fáciles, pero quiero que hoy tengas algo muy claro: lo estamos haciendo bien. Cada paso, cada conversación y cada abrazo nos ha hecho más fuertes, y no cambiaría por nada del mundo estar caminando esta vida a tu lado.\n\nGracias por tu amor, por tu paciencia, por ser mi compañera y por iluminar mis días. Te amo demasiado, hoy y siempre.",
+  "sign": "Con todo mi amor, te agradezco mucho por todo!",
   "photos": 80
 };

@@ -1,5 +1,5 @@
 const byId = id => document.getElementById(id);
-const tune = new Audio("assets/cajita.wav");
+const tune = new Audio("assets/lover.mp3");
 tune.loop = true;
 tune.volume = 0.45;
 function updateMusic() {
